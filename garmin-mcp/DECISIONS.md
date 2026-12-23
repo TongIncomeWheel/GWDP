@@ -48,3 +48,31 @@ Choices made while building without asking. Newest topics are at the end.
 - FIT files are read with Garmin's official Python FIT SDK (its FIT Protocol License covers use, and it is
   installed as a dependency, not copied here). Limits: 10 MB zipped and unzipped, 20 entries, never written to
   disk.
+
+## Sign-in and the public edge
+- Google returns `email_verified` as text, and the text `"false"` counts as true in Python. Only the exact
+  value true or `"true"` is accepted. A test covers this.
+- The allowlist is checked twice: before a sign-in is stored, and on every request. FastMCP remembers Google's
+  answer about a token for up to 60 seconds; the allowlist check itself is never skipped.
+- Allowed return addresses are the six in Google's guide plus Claude's. Gemini registers all six at once, so
+  refusing the "test" and "sandbox" ones would refuse Gemini. All are https with an exact host.
+- The consent page stays on, so another website cannot silently sign you in to its own client.
+- Fetching client documents from the web (CIMD) is off. Neither client needs it, and it makes the server fetch
+  addresses chosen by strangers.
+- Sign-in pages share a small limit per minute and accept small forms only. A stranger could use up that limit
+  and delay a new sign-in, but not a session that is already signed in, until its token needs renewing.
+- OAuth state is one encrypted Firestore collection. Each record has an `expires_at` time for Firestore's own
+  clean-up. No health data is stored there.
+- `/health` is used because Cloud Run reserves `/healthz`.
+- The app does not log addresses. Cloud Run's own request log does, including the one-time code in
+  `/auth/callback`. That code works once and is useless without the client secret.
+
+## Why not use taxuspt/garmin_mcp
+You asked whether [taxuspt/garmin_mcp](https://github.com/taxuspt/garmin_mcp) already does this. Checked at commit
+`479a332`. It is an active project with more data, but it breaks three of your rules:
+- It signs in with your Garmin email and password through the unofficial `garminconnect` library. It never uses
+  the Personal API.
+- It can change and delete data (activities, workouts, courses, heart rate zones).
+- Its web mode has no sign-in. Its own code says "the HTTP transport performs no authentication".
+
+It does offer things the Personal API does not. If you ever want those, that is the trade.

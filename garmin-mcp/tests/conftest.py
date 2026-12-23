@@ -46,7 +46,11 @@ def call(garmin):
         settings = make_settings(**(_settings or {}))
         clock = Clock()
         client = GarminClient(
-            TEST_KEY, transport=httpx.MockTransport(garmin), min_interval=0, monotonic=clock, sleep=clock.sleep
+            TEST_KEY,
+            transport=httpx.MockTransport(garmin),
+            min_interval=0,
+            monotonic=clock,
+            sleep=clock.sleep,
         )
         mcp = FastMCP("test", mask_error_details=True)
         register_tools(mcp, GarminService(client, settings, now=lambda: _now))
