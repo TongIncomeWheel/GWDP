@@ -514,7 +514,7 @@ def build_tools(service: GarminService) -> dict[str, tuple[str, Callable[..., Aw
         chunks: Annotated[
             int,
             Field(
-                description="Split each day into this many parts and get only the lowest and highest of each. 0: all.",
+                description="Split each day into this many parts, with the low and high of each. 0: off.",
                 ge=0,
             ),
         ] = 0,
