@@ -1,0 +1,139 @@
+{
+  "data": [
+    {
+      "bodyBattery": {
+        "activityEvents": [
+          {
+            "activityId": 3,
+            "activityName": "activityName-value",
+            "activityType": "activityType-value",
+            "bodyBatteryImpact": 1,
+            "deviceId": 2,
+            "durationInMillis": 3600000,
+            "eventStartTimeGmt": "2026-01-15T07:30:00.0",
+            "eventStartTimeLocal": "2026-01-15T07:30:00.0",
+            "eventType": "eventType-value",
+            "feedbackType": "feedbackType-value",
+            "shortFeedback": "shortFeedback-value"
+          }
+        ],
+        "chargedValue": 80,
+        "drainedValue": 20,
+        "dynamicFeedbackEvent": {
+          "bodyBatteryLevel": "bodyBatteryLevel-value",
+          "eventTimestampGmt": "2026-01-15T07:30:00.0",
+          "feedbackLongType": "feedbackLongType-value",
+          "feedbackShortType": "feedbackShortType-value"
+        },
+        "endOfDayDynamicFeedbackEvent": {
+          "bodyBatteryLevel": "bodyBatteryLevel-value",
+          "eventTimestampGmt": "2026-01-15T07:30:00.0",
+          "feedbackLongType": "feedbackLongType-value",
+          "feedbackShortType": "feedbackShortType-value"
+        },
+        "endOfDayValue": 20,
+        "featureVersion": "2.0",
+        "latestValue": 60,
+        "maxValue": 85,
+        "minValue": 10
+      },
+      "calendarDate": "2023-10-09",
+      "calories": {
+        "burnedActive": 500,
+        "burnedResting": 1000,
+        "burnedTotal": 1500,
+        "consumedGoal": 2000,
+        "consumedRemaining": 1300,
+        "consumedValue": 1200
+      },
+      "heartRate": {
+        "alertCount": 0,
+        "maxValue": 180,
+        "minValue": 60,
+        "restingValue": 100
+      },
+      "hydration": {
+        "consumedInFractionalMl": 1000.4321,
+        "consumedInMl": 4,
+        "goalInFractionalMl": 2000.4321,
+        "goalInMl": 2000
+      },
+      "includesActivityData": true,
+      "includesWellnessData": true,
+      "intensityMinutes": {
+        "goal": 150,
+        "moderate": 30,
+        "vigorous": 15
+      },
+      "jetLag": {
+        "tripName": "tripName-value"
+      },
+      "movement": {
+        "floorsAscended": {
+          "distanceInMeters": 3810,
+          "goal": 10000,
+          "value": 5000
+        },
+        "floorsDescended": {
+          "distanceInMeters": 3810,
+          "goal": 10000,
+          "value": 5000
+        },
+        "pushes": {
+          "distanceInMeters": 3810,
+          "goal": 10000,
+          "value": 5000
+        },
+        "steps": {
+          "distanceInMeters": 3810,
+          "goal": 10000,
+          "value": 5000
+        }
+      },
+      "pulseOx": {
+        "avgAltitudeInMeters": 327,
+        "avgValue": 95,
+        "latestTimestampGmt": "2026-01-15T07:30:00.0",
+        "latestTimestampLocal": "2026-01-15T07:30:00.0",
+        "latestValue": 94,
+        "minValue": 90
+      },
+      "respiration": {
+        "algorithmVersion": 100,
+        "avgValue": 15,
+        "latestTimestampGmt": "2026-01-15T07:30:00.0",
+        "latestValue": 18,
+        "maxValue": 20,
+        "minValue": 10
+      },
+      "source": "garmin",
+      "stress": {
+        "activityDurationInMillis": 3600000,
+        "activityProportion": 0.06,
+        "avgLevel": 50,
+        "highStressDurationInMillis": 1800000,
+        "highStressProportion": 0.03,
+        "lowStressDurationInMillis": 12600000,
+        "lowStressProportion": 0.22,
+        "maxLevel": 100,
+        "mediumStressDurationInMillis": 10800000,
+        "mediumStressProportion": 0.19,
+        "qualifier": "calm",
+        "restDurationInMillis": 27000000,
+        "restProportion": 0.47,
+        "totalDurationInMillis": 57600000,
+        "uncategorizedDurationInMillis": 1800000,
+        "uncategorizedProportion": 0.03
+      },
+      "userProfilePk": 987654321,
+      "uuid": "123e4567-e89b-12d3-a456-426655440000",
+      "wellnessChronology": {
+        "endTimestampGmt": "2026-01-15T07:30:00.0",
+        "endTimestampLocal": "2026-01-15T07:30:00.0",
+        "startTimestampGmt": "2026-01-15T07:30:00.0",
+        "startTimestampLocal": "2026-01-15T07:30:00.0",
+        "totalDurationInMillis": 57600000
+      }
+    }
+  ]
+}

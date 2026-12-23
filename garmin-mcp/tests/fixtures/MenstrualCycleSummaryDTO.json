@@ -1,0 +1,69 @@
+{
+  "analysis": {
+    "cycleTypeAnalysis": {
+      "cycleLengthDeviationDays": 1,
+      "cycleStartDate": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      },
+      "cycleType": "cycleType-value",
+      "cycleVariability": 2,
+      "cycleVariabilityClassifier": "cycleVariabilityClassifier-value",
+      "follicularLengthDeviationDays": 3,
+      "hasAmenorrhea": true,
+      "isAtypical": true,
+      "lutealLengthDeviationDays": 4,
+      "medianCycleLength": 5,
+      "medianCycleLengthClassifier": "medianCycleLengthClassifier-value",
+      "periodLengthDeviationDays": 6,
+      "prolongedPeriods": 7,
+      "prolongedPeriodsClassifier": "prolongedPeriodsClassifier-value"
+    },
+    "perimenopauseDetected": true
+  },
+  "currentPhase": 8,
+  "cycleType": "cycleType-value",
+  "dayInCycle": 9,
+  "daysUntilNextPhase": 10,
+  "deliveryDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "dueDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "educationContentMod": 11,
+  "endDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "feedbackPhrase": "feedbackPhrase-value",
+  "fertileWindowStart": 12,
+  "isSkinTempMct": true,
+  "lengthOfCurrentPhase": 13,
+  "lengthOfFertileWindow": 14,
+  "lutealPhaseStart": 15,
+  "numberOfWeek": 16,
+  "overlapCycleList": [
+    {
+      "periodLength": 17,
+      "startDate": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      }
+    }
+  ],
+  "periodLength": 18,
+  "predictedCycle": true,
+  "predictedCycleLength": 19,
+  "predictedOvulationDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "pregnancyCycle": true,
+  "startDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "endTimestampGMT": "endTimestampGMT-value",
+  "endTimestampLocal": "endTimestampLocal-value",
+  "hrvReadings": [
+    {
+      "hrvValue": 9,
+      "readingTimeGMT": "readingTimeGMT-value",
+      "readingTimeLocal": "readingTimeLocal-value"
+    }
+  ],
+  "hrvSummary": {
+    "baseline": {
+      "balancedLow": 6,
+      "balancedUpper": 7,
+      "lowUpper": 5,
+      "markerValue": 8.5
+    },
+    "calendarDate": "calendarDate-value",
+    "createTimeStamp": "createTimeStamp-value",
+    "feedbackPhrase": "NONE",
+    "lastNight5MinHigh": 4,
+    "lastNightAvg": 3,
+    "status": "NONE",
+    "weeklyAvg": 2
+  },
+  "sleepEndTimestampGMT": "sleepEndTimestampGMT-value",
+  "sleepEndTimestampLocal": "sleepEndTimestampLocal-value",
+  "sleepStartTimestampGMT": "sleepStartTimestampGMT-value",
+  "sleepStartTimestampLocal": "sleepStartTimestampLocal-value",
+  "startTimestampGMT": "startTimestampGMT-value",
+  "startTimestampLocal": "startTimestampLocal-value",
+  "userProfilePk": 1
+}

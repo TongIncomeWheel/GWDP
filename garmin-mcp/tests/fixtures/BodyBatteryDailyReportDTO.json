@@ -1,0 +1,48 @@
+{
+  "bodyBatteryActivityEvent": [
+    {
+      "bodyBatteryImpact": 7,
+      "durationInMilliseconds": 6,
+      "eventStartTimeGmt": "2026-01-15T07:30:00.0",
+      "eventType": "eventType-value",
+      "feedbackType": "feedbackType-value",
+      "shortFeedback": "shortFeedback-value",
+      "timezoneOffset": 5
+    }
+  ],
+  "bodyBatteryDynamicFeedbackEvent": {
+    "bodyBatteryLevel": "bodyBatteryLevel-value",
+    "eventTimestampGmt": "2026-01-15T07:30:00.0",
+    "feedbackLongType": "feedbackLongType-value",
+    "feedbackShortType": "feedbackShortType-value"
+  },
+  "bodyBatteryValueDescriptorDTOList": [
+    {
+      "bodyBatteryValueDescriptorIndex": 4,
+      "bodyBatteryValueDescriptorKey": "bodyBatteryValueDescriptorKey-value"
+    }
+  ],
+  "bodyBatteryValuesArray": [
+    [
+      1767853800000,
+      3
+    ],
+    [
+      1767853860000,
+      null
+    ]
+  ],
+  "charged": 1,
+  "date": "2026-01-15",
+  "drained": 2,
+  "endOfDayBodyBatteryDynamicFeedbackEvent": {
+    "bodyBatteryLevel": "bodyBatteryLevel-value",
+    "eventTimestampGmt": "2026-01-15T07:30:00.0",
+    "feedbackLongType": "feedbackLongType-value",
+    "feedbackShortType": "feedbackShortType-value"
+  },
+  "endTimestampGMT": "2026-01-15T07:30:00.0",
+  "endTimestampLocal": "2026-01-15T07:30:00.0",
+  "startTimestampGMT": "2026-01-15T07:30:00.0",
+  "startTimestampLocal": "2026-01-15T07:30:00.0"
+}

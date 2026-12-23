@@ -1,0 +1,20 @@
+{
+  "hrvSummaries": [
+    {
+      "baseline": {
+        "balancedLow": 5,
+        "balancedUpper": 6,
+        "lowUpper": 4,
+        "markerValue": 7.5
+      },
+      "calendarDate": "calendarDate-value",
+      "createTimeStamp": "createTimeStamp-value",
+      "feedbackPhrase": "NONE",
+      "lastNight5MinHigh": 3,
+      "lastNightAvg": 2,
+      "status": "NONE",
+      "weeklyAvg": 1
+    }
+  ],
+  "userProfilePk": 8
+}

@@ -1,0 +1,17 @@
+{
+  "bmi": 3.5,
+  "bodyFat": 4.5,
+  "bodyWater": 5.5,
+  "boneMass": 6,
+  "calendarDate": "calendarDate-value",
+  "date": 1.5,
+  "metabolicAge": 10.5,
+  "muscleMass": 7,
+  "physiqueRating": 8,
+  "samplePk": 13,
+  "sourceType": "MANUAL",
+  "timestampGMT": 11.5,
+  "visceralFat": 9,
+  "weight": 2.5,
+  "weightDelta": 12.5
+}

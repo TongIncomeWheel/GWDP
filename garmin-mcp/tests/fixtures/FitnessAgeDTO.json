@@ -1,0 +1,23 @@
+{
+  "achievableFitnessAge": 3.5,
+  "chronologicalAge": 1,
+  "components": {
+    "overall": {
+      "improvementValue": 7.5,
+      "lastMeasurementDate": "lastMeasurementDate-value",
+      "numOfWeeksForIm": 10,
+      "potentialAge": 8.5,
+      "priority": 9.5,
+      "stale": true,
+      "staleInputs": [
+        "staleInputs-value"
+      ],
+      "targetValue": 6.5,
+      "value": 5.5
+    }
+  },
+  "fitnessAge": 2.5,
+  "invalidReason": "USER_EMPTY_AGE",
+  "lastUpdated": "lastUpdated-value",
+  "previousFitnessAge": 4.5
+}

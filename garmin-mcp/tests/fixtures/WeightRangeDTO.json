@@ -1,0 +1,93 @@
+{
+  "dailyWeightSummaries": [
+    {
+      "allWeightMetrics": [
+        {
+          "bmi": 19.5,
+          "bodyFat": 20.5,
+          "bodyWater": 21.5,
+          "boneMass": 22,
+          "calendarDate": "calendarDate-value",
+          "date": 17.5,
+          "metabolicAge": 26.5,
+          "muscleMass": 23,
+          "physiqueRating": 24,
+          "samplePk": 29,
+          "sourceType": "MANUAL",
+          "timestampGMT": 27.5,
+          "visceralFat": 25,
+          "weight": 18.5,
+          "weightDelta": 28.5
+        }
+      ],
+      "latestWeight": {
+        "bmi": 6.5,
+        "bodyFat": 7.5,
+        "bodyWater": 8.5,
+        "boneMass": 9,
+        "calendarDate": "calendarDate-value",
+        "date": 4.5,
+        "metabolicAge": 13.5,
+        "muscleMass": 10,
+        "physiqueRating": 11,
+        "samplePk": 16,
+        "sourceType": "MANUAL",
+        "timestampGMT": 14.5,
+        "visceralFat": 12,
+        "weight": 5.5,
+        "weightDelta": 15.5
+      },
+      "maxWeight": 3.5,
+      "minWeight": 2.5,
+      "numOfWeightEntries": 1,
+      "summaryDate": "summaryDate-value"
+    }
+  ],
+  "nextDateWeight": {
+    "bmi": 56.5,
+    "bodyFat": 57.5,
+    "bodyWater": 58.5,
+    "boneMass": 59,
+    "calendarDate": "calendarDate-value",
+    "date": 54.5,
+    "metabolicAge": 63.5,
+    "muscleMass": 60,
+    "physiqueRating": 61,
+    "samplePk": 66,
+    "sourceType": "MANUAL",
+    "timestampGMT": 64.5,
+    "visceralFat": 62,
+    "weight": 55.5,
+    "weightDelta": 65.5
+  },
+  "previousDateWeight": {
+    "bmi": 43.5,
+    "bodyFat": 44.5,
+    "bodyWater": 45.5,
+    "boneMass": 46,
+    "calendarDate": "calendarDate-value",
+    "date": 41.5,
+    "metabolicAge": 50.5,
+    "muscleMass": 47,
+    "physiqueRating": 48,
+    "samplePk": 53,
+    "sourceType": "MANUAL",
+    "timestampGMT": 51.5,
+    "visceralFat": 49,
+    "weight": 42.5,
+    "weightDelta": 52.5
+  },
+  "totalAverage": {
+    "bmi": 33.5,
+    "bodyFat": 34.5,
+    "bodyWater": 35.5,
+    "boneMass": 36,
+    "from": 30.5,
+    "metabolicAge": 40.5,
+    "muscleMass": 37,
+    "physiqueRating": 38,
+    "until": 31.5,
+    "visceralFat": 39,
+    "weight": 32.5
+  }
+}
