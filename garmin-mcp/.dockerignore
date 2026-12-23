@@ -1,0 +1,7 @@
+# Nothing goes into the image unless it is listed here.
+*
+!requirements.txt
+!pyproject.toml
+!src/**
+**/__pycache__
+**/*.egg-info

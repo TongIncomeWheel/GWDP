@@ -76,3 +76,16 @@ You asked whether [taxuspt/garmin_mcp](https://github.com/taxuspt/garmin_mcp) al
 - Its web mode has no sign-in. Its own code says "the HTTP transport performs no authentication".
 
 It does offer things the Personal API does not. If you ever want those, that is the trade.
+
+## Deployment
+- The service address is worked out from the project number (`https://SERVICE-NUMBER.REGION.run.app`), so the
+  Google redirect address is known before anything is deployed.
+- The image is built with Docker inside Cloud Shell, not Cloud Build, so one less service is switched on.
+- Python packages are locked by hash and the base image by digest.
+- 1 GB of memory: normal use is near 100 MB, but reading a very large FIT file needs more.
+- The service account can read its six secrets and use its own Firestore database, and nothing else.
+- The allowed email and the client ID are stored as secrets too, so they are not visible in the service settings.
+- `deploy.sh` only reads until you type `yes`. It checks billing but never changes it.
+- `teardown.sh` asks you to type the project ID, because it deletes your saved key and database.
+- `smoke_test.sh` hands the Garmin key from Secret Manager straight to a checker in the deployed image. It never
+  prints a value, only names that look like field names.
