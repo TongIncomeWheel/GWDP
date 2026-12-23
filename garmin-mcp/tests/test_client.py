@@ -39,16 +39,26 @@ def client_for(fake, clock, key=TEST_KEY, handler=None):
     )
 
 
-@pytest.mark.parametrize("wrap", [
-    lambda t: t, lambda t: f"  {t}\n", lambda t: f'"{t}"', lambda t: json.dumps({"access_token": t}),
-    lambda t: json.dumps({"token": t}), lambda t: json.dumps({"jwt": t}), lambda t: f"Bearer {t}",
-])
+@pytest.mark.parametrize(
+    "wrap",
+    [
+        lambda t: t,
+        lambda t: f"  {t}\n",
+        lambda t: f'"{t}"',
+        lambda t: json.dumps({"access_token": t}),
+        lambda t: json.dumps({"token": t}),
+        lambda t: json.dumps({"jwt": t}),
+        lambda t: f"Bearer {t}",
+    ],
+)
 def test_token_body_forms(wrap):
     token = make_jwt(1234)
     assert parse_token_body(wrap(token).encode()) == (token, 1234.0)
 
 
-@pytest.mark.parametrize("body", [b"", b"<html>login</html>", b"{}", b'"abc"', b"\xff\xfe", b"{bad", b"a.b.c"])
+@pytest.mark.parametrize(
+    "body", [b"", b"<html>login</html>", b"{}", b'"abc"', b"\xff\xfe", b"{bad", b"a.b.c"]
+)
 def test_token_body_rejects_junk_without_echoing_it(body):
     with pytest.raises(GarminError) as err:
         parse_token_body(body)
@@ -252,11 +262,13 @@ def test_split_has_no_gap_or_overlap():
 
 def test_merge_keeps_every_field():
     d = date(2026, 1, 1)
-    data, warnings = merge_pieces([
-        (d, d, {"rows": [1, 2], "id": 7, "avg": 10, "onlyA": "a", "none": None}),
-        (d, d, None),
-        (d, d, {"rows": [2, 3], "id": 7, "avg": 20, "onlyB": "b", "none": None}),
-    ])
+    data, warnings = merge_pieces(
+        [
+            (d, d, {"rows": [1, 2], "id": 7, "avg": 10, "onlyA": "a", "none": None}),
+            (d, d, None),
+            (d, d, {"rows": [2, 3], "id": 7, "avg": 20, "onlyB": "b", "none": None}),
+        ]
+    )
     assert data["rows"] == [1, 2, 3]
     assert (data["id"], data["onlyA"], data["onlyB"], data["none"]) == (7, "a", "b", None)
     assert "avg" not in data

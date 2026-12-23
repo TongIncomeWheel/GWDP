@@ -1,0 +1,55 @@
+{
+  "abnormalHRValuesArray": [
+    [
+      1767853800000,
+      8
+    ],
+    [
+      1767853860000,
+      null
+    ]
+  ],
+  "abnormalHrThresholdValue": 6,
+  "calendarDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "endTimestampGMT": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "endTimestampLocal": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "heartRateValueDescriptors": [
+    {
+      "index": 9,
+      "key": "key-value"
+    }
+  ],
+  "heartRateValues": [
+    [
+      1767853800000,
+      10
+    ],
+    [
+      1767853860000,
+      null
+    ]
+  ],
+  "lastSevenDaysAvgRestingHeartRate": 5,
+  "lowAbnormalHrThresholdValue": 7,
+  "maxHeartRate": 2,
+  "minHeartRate": 3,
+  "restingHeartRate": 4,
+  "startTimestampGMT": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "startTimestampLocal": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "userProfilePK": 1
+}

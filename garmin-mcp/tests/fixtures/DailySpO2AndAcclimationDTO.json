@@ -1,0 +1,72 @@
+{
+  "averageSpO2": 2.5,
+  "avgSleepSpO2": 6.5,
+  "avgTomorrowSleepSpO2": 7.5,
+  "calendarDate": "calendarDate-value",
+  "endTimestampGMT": "endTimestampGMT-value",
+  "endTimestampLocal": "endTimestampLocal-value",
+  "lastSevenDaysAvgSpO2": 4.5,
+  "latestSpO2": 5,
+  "latestSpO2TimestampGMT": "latestSpO2TimestampGMT-value",
+  "latestSpO2TimestampLocal": "latestSpO2TimestampLocal-value",
+  "lowestSpO2": 3,
+  "monitoringEnvironmentValues": [
+    [
+      1767853800000,
+      13
+    ],
+    [
+      1767853860000,
+      null
+    ]
+  ],
+  "monitoringEnvironmentValuesDescriptorList": [
+    {
+      "monEnvValueDescIndex": 12,
+      "monEnvValueDescKey": "monEnvValueDescKey-value"
+    }
+  ],
+  "sleepEndTimestampGMT": "sleepEndTimestampGMT-value",
+  "sleepEndTimestampLocal": "sleepEndTimestampLocal-value",
+  "sleepStartTimestampGMT": "sleepStartTimestampGMT-value",
+  "sleepStartTimestampLocal": "sleepStartTimestampLocal-value",
+  "spO2HourlyAverages": [
+    [
+      1767853800000,
+      11
+    ],
+    [
+      1767853860000,
+      null
+    ]
+  ],
+  "spO2HourlyAveragesDescriptorList": [
+    {
+      "spo2ValueDescIndex": 10,
+      "spo2ValueDescKey": "spo2ValueDescKey-value"
+    }
+  ],
+  "spO2SingleValues": [
+    [
+      1767853800000,
+      9
+    ],
+    [
+      1767853860000,
+      null
+    ]
+  ],
+  "spO2SingleValuesDescriptorList": [
+    {
+      "spo2ValueDescriptorIndex": 8,
+      "spo2ValueDescriptorKey": "spo2ValueDescriptorKey-value"
+    }
+  ],
+  "startTimestampGMT": "startTimestampGMT-value",
+  "startTimestampLocal": "startTimestampLocal-value",
+  "tomorrowSleepEndTimestampGMT": "tomorrowSleepEndTimestampGMT-value",
+  "tomorrowSleepEndTimestampLocal": "tomorrowSleepEndTimestampLocal-value",
+  "tomorrowSleepStartTimestampGMT": "tomorrowSleepStartTimestampGMT-value",
+  "tomorrowSleepStartTimestampLocal": "tomorrowSleepStartTimestampLocal-value",
+  "userProfilePK": 1
+}

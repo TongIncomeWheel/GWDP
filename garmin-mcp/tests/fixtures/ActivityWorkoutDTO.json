@@ -1,0 +1,28 @@
+{
+  "index": 1,
+  "manufacturer": "GARMIN",
+  "multisportSet": 2,
+  "sport": "RUNNING",
+  "steps": [
+    {
+      "durationType": "TIME",
+      "durationValue": 300,
+      "equipmentType": "SWIM_KICKBOARD",
+      "exerciseCategory": "BENCH_PRESS",
+      "exerciseName": "BARBELL_BENCH_PRESS",
+      "exerciseWeightValue": 20,
+      "intensity": "WARMUP",
+      "name": "Warm up",
+      "notes": "Maintain a steady effort",
+      "stepIndex": 0,
+      "targetType": "HEART_RATE",
+      "targetValue": 0,
+      "targetValueHigh": 270,
+      "targetValueLow": 250,
+      "weightDisplayUnit": "KILOGRAM"
+    }
+  ],
+  "timeCreated": "2022-08-10T09:47:59.031",
+  "workoutName": "workoutName-value",
+  "workoutPhrase": "ANAEROBIC_SPEED"
+}

@@ -31,3 +31,20 @@ Choices made while building without asking. Newest topics are at the end.
 - The Garmin address cannot be changed by an environment variable, so a bad setting cannot leak the key.
 - When a long range is split, lists are joined. Values Garmin calculates per request (such as an average)
   cannot be combined honestly, so they are listed under `per_period` with a warning.
+
+## Tools
+- Optional settings use an empty value instead of "null" and schemas have no references, because Gemini has
+  been reported to refuse schemas with `$ref`. A test checks this.
+- For heart rate, Body Battery and HRV, the raw list is replaced by `time_series`, which holds the same
+  readings. If Garmin sends a column this server does not know, the raw list is kept as well.
+- `has_data` ignores labels such as dates and IDs. Zero counts as real data; null does not.
+- Times are shown in the configured time zone. If the watch was in another zone that day, a warning says so.
+- Epoch-millisecond times are kept, and a readable time is added beside them.
+- A `units` field is added to weight replies, because grams are easily misread.
+- Large replies are never cut silently. A warning suggests a shorter range.
+- A misspelt name in `DISABLED_TOOLS` stops the server from starting. Otherwise a tool you meant to switch off
+  would quietly stay on.
+- `get_connection_status` asks Garmin for a new token each time, because an old token can outlive its key.
+- FIT files are read with Garmin's official Python FIT SDK (its FIT Protocol License covers use, and it is
+  installed as a dependency, not copied here). Limits: 10 MB zipped and unzipped, 20 entries, never written to
+  disk.

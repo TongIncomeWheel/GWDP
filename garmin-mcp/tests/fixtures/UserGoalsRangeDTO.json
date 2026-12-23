@@ -1,0 +1,45 @@
+{
+  "userGoalRanges": [
+    {
+      "endDate": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      },
+      "highWeightGoalInGrams": 3.5,
+      "lowWeightGoalInGrams": 2.5,
+      "startDate": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      },
+      "trackingPeriodType": "SEVEN_DAYS",
+      "userGoalCategory": "MY_AUTO",
+      "userGoalType": "WEIGHT_GRAMS",
+      "weekNum": 4
+    }
+  ],
+  "userGoals": [
+    {
+      "createDate": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      },
+      "endDate": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      },
+      "goalName": "goalName-value",
+      "goalValue": 1.5,
+      "startDate": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      },
+      "trackingPeriodType": "SEVEN_DAYS",
+      "updateDate": {
+        "date": "2026-01-15T07:30:00.0",
+        "localDate": "2026-01-15"
+      },
+      "userGoalCategory": "MY_AUTO",
+      "userGoalType": "WEIGHT_GRAMS"
+    }
+  ]
+}

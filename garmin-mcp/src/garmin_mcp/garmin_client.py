@@ -146,9 +146,9 @@ def merge_pieces(pieces: list[tuple[date, date, Any]]) -> tuple[Any, list[str]]:
     if all(isinstance(value, list) for value in values):
         return _merge_lists(values), []
     if not all(isinstance(value, dict) for value in values):
-        return [
-            {"from": str(a), "to": str(b), "value": value} for a, b, value in filled
-        ], ["Garmin's replies had different shapes, so they are listed per period."]
+        return [{"from": str(a), "to": str(b), "value": value} for a, b, value in filled], [
+            "Garmin's replies had different shapes, so they are listed per period."
+        ]
 
     merged: dict[str, Any] = {}
     differing: list[str] = []
@@ -165,8 +165,7 @@ def merge_pieces(pieces: list[tuple[date, date, Any]]) -> tuple[Any, list[str]]:
     if not differing:
         return merged, []
     merged["per_period"] = [
-        {"from": str(a), "to": str(b), **{key: value.get(key) for key in differing}}
-        for a, b, value in filled
+        {"from": str(a), "to": str(b), **{key: value.get(key) for key in differing}} for a, b, value in filled
     ]
     return merged, [
         "Garmin works these out per request, so they cannot be combined and are listed "

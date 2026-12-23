@@ -1,0 +1,54 @@
+{
+  "activityName": "activityName-value",
+  "activityUuid": {
+    "baseUUID": "3f2504e0-4f89-11d3-9a0c-0305e82c3301",
+    "leastSignificantBits": 2,
+    "mostSignificantBits": 3
+  },
+  "calendarDate": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "deviceMetaData": {
+    "deviceId": 11,
+    "deviceName": "deviceName-value",
+    "deviceTypeId": 12,
+    "deviceVersion": "deviceVersion-value",
+    "deviceVersionId": 13
+  },
+  "endTimestampGMT": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "endTimestampLocal": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "notes": "notes-value",
+  "rulePK": 4,
+  "startTimestampGMT": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "startTimestampLocal": {
+    "date": "2026-01-15T07:30:00.0",
+    "localDate": "2026-01-15"
+  },
+  "summaryTypeDataList": [
+    {
+      "avgValue": 7.5,
+      "maxValue": 6.5,
+      "minValue": 5.5,
+      "summaryType": "HEART_RATE"
+    }
+  ],
+  "timeInZoneList": [
+    {
+      "millisInZone": 9,
+      "zoneLowBoundary": 10,
+      "zoneNumber": 8
+    }
+  ],
+  "userProfilePk": 1,
+  "wellnessActivityType": "UNKNOWN"
+}
