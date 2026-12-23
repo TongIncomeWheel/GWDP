@@ -7,7 +7,15 @@ Choices made while building without asking. Newest topics are at the end.
   self-contained in `garmin-mcp/`, and nothing outside that folder was changed.
 
 ## Sources, and what could not be read
-- `developer.garmin.com`, `developers.google.com` and `gofastmcp.com` were blocked from the build machine.
+- `developers.google.com` and `gofastmcp.com` were blocked from the build machine. `developer.garmin.com` was
+  opened at the end, so everything was then checked against Garmin's own specification (24 December 2026):
+  - All 28 paths match, and so does every option the tools send.
+  - Garmin documents 31 days for sleep (your list: 32), 364 for weigh-ins (365) and one year for daily summaries
+    (366). The documented, smaller limits are used. Both work if the larger ones are right.
+  - Garmin says weights are in **kilograms**; your brief says grams. Both are handled: under 1000 means kilograms.
+    Weight goals are in grams in both.
+  - The daily summary no longer lists `consumedInMl`, so the Sheet uses `consumedInFractionalMl`.
+  - Garmin's FAQ allows processing your own data with an AI service, for personal, non-commercial use.
 - **Garmin**: used your endpoint list plus the MIT-licensed reference project
   [Fayorg/swift-garmin-personal-api](https://github.com/Fayorg/swift-garmin-personal-api) (commit `b02ddbc`),
   whose models are generated from Garmin's own OpenAPI file. Its 28 paths and its measured range limits

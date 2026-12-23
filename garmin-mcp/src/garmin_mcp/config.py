@@ -15,20 +15,21 @@ GARMIN_BASE_URL = "https://personal.connectapi.garmin.com"
 # The most days a single tool call may cover.
 MAX_CALL_DAYS = 366
 
-# Longest range Garmin accepts per request, in days, inclusive. Garmin does not publish these.
-# They come from another developer's live tests (see DECISIONS.md) and can be overridden with
+# Longest range per request, in days, inclusive. Garmin documents the ones for sleep, hydration, steps,
+# stress, daily summaries, weigh-ins and Body Battery. The others come from another developer's live tests
+# (see DECISIONS.md). Override with
 # GARMIN_RANGE_LIMITS, for example {"get_daily_steps": 14}.
 RANGE_LIMITS: dict[str, int] = {
     "get_wellness_activity_summaries": 366,
     "get_weight_goals": 366,
     "get_hrv_daily_summaries": 366,
     "get_vo2_max": 366,
-    "get_sleep_summaries": 32,
+    "get_sleep_summaries": 31,
     "get_daily_hydration": 31,
     "get_daily_steps": 28,
     "get_daily_stress": 28,
-    "get_daily_summaries": 366,
-    "get_weigh_ins": 365,
+    "get_daily_summaries": 365,
+    "get_weigh_ins": 364,
     "get_weight_range": 366,
     "get_body_battery": 31,
 }

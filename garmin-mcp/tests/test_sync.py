@@ -18,7 +18,7 @@ from live import running
 
 from garmin_mcp.config import ConfigError, Settings, SyncSettings
 from garmin_mcp.garmin_client import GarminClient
-from garmin_mcp.sync import DAILY, Sheet, SheetError, Syncer, column_letter
+from garmin_mcp.sync import DAILY, GRAMS, Sheet, SheetError, Syncer, cell, column_letter
 from garmin_mcp.tools import GarminService
 
 SCHEDULER = "garmin-mcp-scheduler@my-project.iam.gserviceaccount.com"
@@ -92,7 +92,7 @@ async def test_writes_the_three_tabs(filled, sheets):
     daily = sheets.rows("Daily")
     assert [row["Date"] for row in daily] == DAYS
     assert daily[1] == {"Date": DAYS[1]}, "blank means no data, never zero"
-    assert daily[2]["Steps"] == 5000 and daily[2]["Weight (kg)"] == 0.01 and daily[2]["Sleep score"] == 26
+    assert daily[2]["Steps"] == 5000 and daily[2]["Weight (kg)"] == 5.5 and daily[2]["Sleep score"] == 26
     assert set(daily[2]) == set(DAILY) - {"VO2 max"}
     intraday = sheets.rows("Intraday")
     assert intraday[0] == {
@@ -176,6 +176,11 @@ async def test_sheet_errors_say_nothing_private(filled, sheets):
     with pytest.raises(SheetError) as error:
         await make_syncer(filled, sheets).run()
     assert str(error.value) == "Google Sheets answered 403"
+
+
+def test_weight_is_kilograms_whichever_unit_garmin_sends():
+    assert cell(70500, GRAMS) == 70.5 == cell(70.5, GRAMS)
+    assert cell(-1, 1) == "" == cell(None, 1) and cell(0, 1) == 0
 
 
 def test_column_letters():

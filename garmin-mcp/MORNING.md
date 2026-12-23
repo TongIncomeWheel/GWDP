@@ -57,12 +57,12 @@ Google Cloud, Claude or Gemini. Nothing was deployed and nothing was billed.
 | `deploy.sh`, `smoke_test.sh`, `teardown.sh`, `enable_sync.sh` | Stand-in for `gcloud`, never the real one |
 | Google Sheet sync (off) | Fake Sheet |
 
-304 tests: 302 pass, 2 are skipped in a normal run. One needs the Firestore emulator and passed when run with it.
+305 tests: 303 pass, 2 are skipped in a normal run. One needs the Firestore emulator and passed when run with it.
 The other is a case the 366-day limit rules out. Lint, secret scan and dependency check are clean.
 
 ## What failed or is unfinished
 
-- Garmin's developer pages were blocked from the build machine. Endpoints come from your list and an open-source
-  copy of Garmin's specification. Field names, range limits and Garmin's codes for "not measured" need a real check.
+- Endpoints, options and field names were checked against Garmin's official specification, but real replies can
+  differ. Check your weight first: Garmin's documents say kilograms, other people report grams. Both are handled.
 - The deploy script's first real run will be yours. If a step fails, fix what it says and run it again.
 - Menu names in Claude, Gemini and Google may differ slightly from the steps.

@@ -36,6 +36,12 @@ Result = dict[str, Any]
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 NO_DATA = "Garmin has no data for this. That means not recorded; it does not mean zero."
 LARGE_REPLY = 250_000
+# Garmin's documentation says kilograms; live replies have been reported in grams. No adult weighs less than
+# 1000 g or more than 1000 kg, so the size of the number settles it.
+WEIGHT_UNITS = {
+    "weight, muscleMass": "grams if 1000 or more (divide by 1000 for kg); kilograms if below 1000",
+    "boneMass, weightDelta": "the same unit as weight",
+}
 
 Day = Annotated[str, Field(description="YYYY-MM-DD, 'today', 'yesterday' or 'today-N' (N days ago).")]
 Start = Annotated[str, Field(description="First day: YYYY-MM-DD, 'today', 'yesterday' or 'today-N'.")]
@@ -475,11 +481,9 @@ def build_tools(service: GarminService) -> dict[str, tuple[str, Callable[..., Aw
     @tool("Weigh-ins")
     async def get_weigh_ins(start_date: Start, end_date: End = "today") -> Result:
         """Every single weigh-in over a date range, with body fat, water (%), muscle and bone mass where a
-        smart scale recorded them. Weight and mass are in grams; divide by 1000 for kg."""
+        smart scale recorded them. Usually grams; read the units field in the reply."""
         source = "/weight-service/weight/all/{from}/{to}"
-        return await s.get_range(
-            "get_weigh_ins", source, start_date, end_date, units={"weight, muscleMass, boneMass": "grams"}
-        )
+        return await s.get_range("get_weigh_ins", source, start_date, end_date, units=WEIGHT_UNITS)
 
     @tool("Weight by day")
     async def get_weight_range(
@@ -488,7 +492,7 @@ def build_tools(service: GarminService) -> dict[str, tuple[str, Callable[..., Aw
         include_all: Annotated[bool, Field(description="Include every weigh-in of each day.")] = True,
     ) -> Result:
         """Weight per day over a date range: latest, lowest and highest of each day, the average for the whole
-        range, and the nearest weigh-ins before and after it. Grams; divide by 1000 for kg."""
+        range, and the nearest weigh-ins before and after it. Usually grams; read the units field."""
         source = "/weight-service/weight/range/{from}/{to}"
         return await s.get_range(
             "get_weight_range",
@@ -497,7 +501,7 @@ def build_tools(service: GarminService) -> dict[str, tuple[str, Callable[..., Aw
             end_date,
             _yes_no(includeAll=include_all),
             main_list="dailyWeightSummaries",
-            units={"weight, muscleMass, boneMass": "grams"},
+            units=WEIGHT_UNITS,
         )
 
     @tool("Body Battery")
@@ -507,7 +511,13 @@ def build_tools(service: GarminService) -> dict[str, tuple[str, Callable[..., Aw
         start_time: StartTime = "",
         end_time: EndTime = "",
         resolution_minutes: Resolution = 5,
-        chunks: Annotated[int, Field(description="Garmin's own 'chunks' option. 0 leaves it out.", ge=0)] = 0,
+        chunks: Annotated[
+            int,
+            Field(
+                description="Split each day into this many parts and get only the lowest and highest of each. 0: all.",
+                ge=0,
+            ),
+        ] = 0,
     ) -> Result:
         """Body Battery (Garmin's 0 to 100 energy estimate) for one or more days: amount charged and drained,
         the events that changed it, and the level through each day. The time filter applies to every day.

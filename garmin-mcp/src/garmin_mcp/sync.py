@@ -34,6 +34,7 @@ Row = dict[str, Cell]
 
 # Column name -> (where the number is in Garmin's reply, what to divide by).
 Columns = dict[str, tuple[str, float]]
+GRAMS = 1000
 DAILY_SOURCES: dict[str, tuple[str, str, Columns]] = {
     # tool: (field holding the list, field holding the day, columns)
     "get_daily_summaries": (
@@ -59,7 +60,7 @@ DAILY_SOURCES: dict[str, tuple[str, str, Columns]] = {
             "Blood oxygen average (%)": ("pulseOx.avgValue", 1),
             "Blood oxygen lowest (%)": ("pulseOx.minValue", 1),
             "Breathing average (per min)": ("respiration.avgValue", 1),
-            "Water (ml)": ("hydration.consumedInMl", 1),
+            "Water (ml)": ("hydration.consumedInFractionalMl", 1),
         },
     ),
     "get_sleep_summaries": (
@@ -89,7 +90,7 @@ DAILY_SOURCES: dict[str, tuple[str, str, Columns]] = {
         "dailyWeightSummaries",
         "summaryDate",
         {
-            "Weight (kg)": ("latestWeight.weight", 1000),
+            "Weight (kg)": ("latestWeight.weight", GRAMS),
             "Body fat (%)": ("latestWeight.bodyFat", 1),
         },
     ),
@@ -122,7 +123,11 @@ def cell(value: Any, divide_by: float) -> Cell:
         return ""
     if isinstance(value, int | float):
         # None of these figures can be below zero. Garmin uses negative codes for "not measured".
-        return "" if value < 0 else value if divide_by == 1 else round(value / divide_by, 2)
+        if value < 0:
+            return ""
+        if divide_by == GRAMS and value < 1000:
+            divide_by = 1  # already kilograms: see WEIGHT_UNITS in tools.py
+        return round(value / divide_by, 2) if isinstance(value, float) or divide_by != 1 else value
     return str(value)[:200]
 
 
