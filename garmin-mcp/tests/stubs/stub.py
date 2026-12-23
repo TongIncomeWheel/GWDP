@@ -87,6 +87,8 @@ for kind, prefix in {
         if verb == "set-cleanup-policies":
             finish()
         exists = thing(kind, id_) in state["things"]
+        if verb == "update" and kind == "service":
+            state["env"] = flags["update-env-vars"]
         if verb == "create":
             if exists:
                 finish(1)

@@ -1,6 +1,5 @@
 """Runs the whole system with logging on, then checks that nothing private was written."""
 
-import io
 import json
 import logging
 
@@ -12,25 +11,9 @@ from fastmcp.client.transports import StreamableHttpTransport
 from fastmcp.exceptions import ToolError
 from live import RPC, FakeGoogle, browser, rpc, running, sign_in
 
-from garmin_mcp.logs import scrub, setup_logging
+from garmin_mcp.logs import scrub
 
 HEALTH = 987654321  # a value that would stand out
-
-
-@pytest.fixture
-def written():
-    before = {
-        name: (logging.getLogger(name).level, logging.getLogger(name).disabled)
-        for name in (None, "fastmcp", "mcp", "uvicorn", "uvicorn.access", "garmin_mcp")
-    }
-    handlers = logging.getLogger().handlers[:]
-    stream = io.StringIO()
-    setup_logging(stream)
-    yield stream
-    logging.getLogger().handlers[:] = handlers
-    for name, (level, disabled) in before.items():
-        logging.getLogger(name).setLevel(level)
-        logging.getLogger(name).disabled = disabled
 
 
 async def test_no_secret_email_or_health_value_is_logged(written):

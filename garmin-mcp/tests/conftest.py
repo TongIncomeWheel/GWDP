@@ -1,4 +1,6 @@
+import io
 import json
+import logging
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -9,6 +11,7 @@ from fastmcp import Client, FastMCP
 
 from garmin_mcp.config import Settings
 from garmin_mcp.garmin_client import GarminClient
+from garmin_mcp.logs import setup_logging
 from garmin_mcp.tools import GarminService, register_tools
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -59,3 +62,19 @@ def call(garmin):
         return result.structured_content if _raise else result
 
     return run
+
+
+@pytest.fixture
+def written():
+    before = {
+        name: (logging.getLogger(name).level, logging.getLogger(name).disabled)
+        for name in (None, "fastmcp", "mcp", "uvicorn", "uvicorn.access", "garmin_mcp")
+    }
+    handlers = logging.getLogger().handlers[:]
+    stream = io.StringIO()
+    setup_logging(stream)
+    yield stream
+    logging.getLogger().handlers[:] = handlers
+    for name, (level, disabled) in before.items():
+        logging.getLogger(name).setLevel(level)
+        logging.getLogger(name).disabled = disabled

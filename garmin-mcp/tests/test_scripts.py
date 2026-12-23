@@ -147,3 +147,34 @@ def test_teardown(cloud):
     assert result.returncode == 0, result.output
     assert cloud.state == {"things": [], "secrets": {}}
     assert cloud.run("teardown.sh", "my-project\n").returncode == 0, "safe to run twice"
+
+
+SHEET = "https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/edit#gid=0"
+
+
+def test_enable_sync(cloud):
+    assert cloud.run("enable_sync.sh", "yes\n").returncode == 1, "needs the service first"
+    cloud.run("deploy.sh", ANSWERS)
+    before = cloud.state
+    assert cloud.run("enable_sync.sh", "no\n").returncode == 1
+    assert cloud.run("enable_sync.sh", "yes\nhttps://example.com/\n").returncode == 1
+    assert cloud.state == before
+    for _ in range(2):
+        result = cloud.run("enable_sync.sh", f"yes\n{SHEET}\n")
+        assert result.returncode == 0, result.output
+        assert "job:garmin-mcp-sync" in cloud.state["things"]
+        assert "SYNC_SHEET_ID=1AbCdEfGhIjKlMnOpQrStUvWxYz" in cloud.state["env"]
+    assert "WOMENS" not in cloud.state["env"]
+    result = cloud.run("teardown.sh", "my-project\n")
+    assert result.returncode == 0 and cloud.state["things"] == []
+
+
+def test_disable_sync(cloud):
+    cloud.run("deploy.sh", ANSWERS)
+    cloud.run("enable_sync.sh", f"yes\n{SHEET}\n")
+    off = cloud.home / "off.sh"
+    off.write_text(f"exec bash {ROOT / 'enable_sync.sh'} off\n")
+    result = cloud.run(off, "yes\n")
+    assert result.returncode == 0, result.output
+    assert "job:garmin-mcp-sync" not in cloud.state["things"]
+    assert cloud.state["env"] == "SYNC_ENABLED=false"

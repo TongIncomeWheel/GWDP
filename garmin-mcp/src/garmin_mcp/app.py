@@ -9,7 +9,7 @@ import sys
 import time
 from collections import deque
 from collections.abc import AsyncIterator, Callable
-from typing import ClassVar
+from typing import Any, ClassVar
 from urllib.parse import urlparse
 
 import fastmcp
@@ -27,6 +27,7 @@ from .auth import build_auth, encrypted_store
 from .config import ConfigError, Settings
 from .garmin_client import GarminClient
 from .logs import setup_logging
+from .sync import Sheet, Syncer, sync_route
 from .tools import GarminService, register_tools
 
 log = logging.getLogger("garmin_mcp.app")
@@ -53,6 +54,7 @@ class PublicEdge:
         "/auth/callback": 40,
         "/token": 60,
         "/revoke": 20,
+        "/sync": 10,
     }
 
     def __init__(self, app: ASGIApp, clock: Callable[[], float] = time.monotonic) -> None:
@@ -123,7 +125,12 @@ class PublicEdge:
 
 
 def build_app(
-    settings: Settings, *, auth: AuthProvider | None = None, garmin: GarminClient | None = None
+    settings: Settings,
+    *,
+    auth: AuthProvider | None = None,
+    garmin: GarminClient | None = None,
+    sheet: Sheet | None = None,
+    google_request: Any = None,
 ) -> Starlette:
     """There is no way to build this app without sign-in: auth is created here unless a test supplies it."""
     # Stateless, with nothing to subscribe to, so no request holds a connection open.
@@ -133,6 +140,8 @@ def build_app(
         settings.garmin_api_key, base_url=settings.garmin_base_url, min_interval=settings.min_request_interval
     )
     service = GarminService(client, settings)
+    if settings.sync:
+        sheet = sheet or Sheet(settings.sync.sheet_id)
 
     @contextlib.asynccontextmanager
     async def lifespan(_server: FastMCP) -> AsyncIterator[None]:
@@ -140,6 +149,8 @@ def build_app(
             yield
         finally:
             await client.aclose()
+            if sheet:
+                await sheet.aclose()
 
     mcp = FastMCP(
         "Garmin",
@@ -154,6 +165,10 @@ def build_app(
     @mcp.custom_route("/health", methods=["GET"])
     async def health(_request: Request) -> Response:
         return JSONResponse({"status": "ok"})
+
+    if settings.sync and sheet:
+        syncer = Syncer(service, settings.sync, sheet)
+        mcp.custom_route("/sync", methods=["POST"])(sync_route(syncer, settings.sync, google_request))
 
     app = mcp.http_app(
         path=MCP_PATH,

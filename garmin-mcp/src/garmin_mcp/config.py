@@ -168,8 +168,11 @@ class Settings:
                 raise ConfigError("SYNC_DAYS and SYNC_RESOLUTION_MINUTES must be whole numbers") from exc
             if not 1 <= days <= 28 or not 1 <= resolution <= 240:
                 raise ConfigError("SYNC_DAYS must be 1-28 and SYNC_RESOLUTION_MINUTES 1-240")
+            sheet_id = need("SYNC_SHEET_ID")
+            if not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", sheet_id):
+                raise ConfigError("SYNC_SHEET_ID must be only the ID part of the Sheet's address")
             sync = SyncSettings(
-                sheet_id=need("SYNC_SHEET_ID"),
+                sheet_id=sheet_id,
                 scheduler_email=need("SYNC_SCHEDULER_EMAIL").lower(),
                 audience=f"{base_url}/sync",
                 days=days,

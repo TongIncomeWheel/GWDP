@@ -89,3 +89,14 @@ It does offer things the Personal API does not. If you ever want those, that is 
 - `teardown.sh` asks you to type the project ID, because it deletes your saved key and database.
 - `smoke_test.sh` hands the Garmin key from Secret Manager straight to a checker in the deployed image. It never
   prints a value, only names that look like field names.
+
+## Sheet sync
+- Off unless `SYNC_ENABLED` is true. While off, the `/sync` address does not exist.
+- It uses the same functions as the tools, so a tool you switch off is left out of the Sheet too.
+- A cell is emptied when Garmin says there is no data. It is left alone when Garmin could not be read.
+- Columns are found by their heading, so you may move them or add your own. Do not rename them.
+- Text is stored as plain text, so nothing from Garmin can run as a formula.
+- Every 6 hours, last 3 days, 5-minute steps: about 9 requests to Garmin each time.
+- Women's health is a separate tab with five fields and no notes, only when `SYNC_INCLUDE_WOMENS_HEALTH` is true.
+- Writing to your Sheet is the one exception to "read-only". Garmin itself is still only read.
+- `/sync` checks the token's signature, expiry, address, verified email and exact account.
