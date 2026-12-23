@@ -117,6 +117,21 @@ def test_deploy_can_continue_after_a_failure(cloud):
     assert cloud.run("deploy.sh", "yes\n\n\n\n\n").returncode == 0
 
 
+@pytest.mark.parametrize(
+    "step",
+    [
+        "service-accounts create",
+        "repositories create",
+        "databases create",
+        "secrets create",
+        "projects add-iam",
+    ],
+)
+def test_deploy_waits_for_google_to_catch_up(cloud, step):
+    result = cloud.run("deploy.sh", ANSWERS, STUB_FLAKY=step)
+    assert result.returncode == 0 and "Not ready yet" in result.output, result.output
+
+
 def test_deploy_refuses_a_wrong_client_id(cloud):
     result = cloud.run("deploy.sh", "yes\n\nnot-a-client-id\n")
     assert result.returncode == 1 and "Not accepted" in result.output
@@ -134,6 +149,10 @@ def test_smoke_test(cloud):
     assert result.returncode == 0, result.output
     assert (cloud.home / "smoke_stdin").read_text().strip() == GARMIN
     assert GARMIN not in result.output and GARMIN not in "\n".join(cloud.commands)
+    assert any("run jobs delete garmin-mcp-check" in c for c in cloud.commands), "the one-off job is removed"
+    blocked = cloud.run("smoke_test.sh", STUB_FAIL="run jobs execute")
+    assert blocked.returncode == 1 and "gave Cloud Run no token" in blocked.output
+    assert any("run jobs delete" in c for c in cloud.commands)
     assert cloud.run("smoke_test.sh", STUB_FAIL="docker run").returncode == 1
     assert cloud.run("smoke_test.sh", STUB_MCP="200").returncode == 1
 

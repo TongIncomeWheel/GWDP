@@ -29,9 +29,25 @@ check "describes the sign-in server" 200 "$BASE_URL/.well-known/oauth-authorizat
 check "refuses an unknown redirect address" 400 -X POST -H "$json" \
   -d '{"client_name":"smoke test","redirect_uris":["https://not-allowed.example/callback"]}' "$BASE_URL/register"
 
-step "Garmin: each endpoint once (HTTP status, then field names)"
 image=$(gcloud run services describe "$SERVICE" --region="$REGION" \
   --format='value(spec.template.spec.containers[0].image)') || die "The service was not found. Run ./deploy.sh first."
+
+# Garmin has been reported to refuse some cloud servers. Only a test from Cloud Run itself can show that.
+step "Garmin: does it accept Cloud Run in $REGION? (a one-off job, deleted afterwards)"
+drop_job() { gcloud run jobs delete "$CHECK_JOB" --region="$REGION" --quiet >/dev/null 2>&1 || true; }
+trap drop_job EXIT
+gcloud run jobs deploy "$CHECK_JOB" --image="$image" --region="$REGION" --service-account="$RUN_EMAIL" \
+  --command=python --args=-m,garmin_mcp.smoke,--token-only --max-retries=0 --task-timeout=120s \
+  --set-secrets=GARMIN_API_KEY=garmin-mcp-garmin-key:latest --format=none
+if gcloud run jobs execute "$CHECK_JOB" --region="$REGION" --wait --format=none; then
+  say "  ok      Garmin gives Cloud Run a token"
+else
+  say "  FAILED  Garmin gave Cloud Run no token. If the list below works, the key is fine and Garmin is"
+  say "          refusing Cloud Run's address. See 'Garmin refuses the server' in README.md."
+  failed=1
+fi
+
+step "Garmin: each endpoint once (HTTP status, then field names)"
 gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet 2>/dev/null
 docker pull --quiet "$image" >/dev/null
 # The key goes straight from Secret Manager to the checker. It is not shown or saved.

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import re
 import sys
 from typing import Any
@@ -116,8 +117,24 @@ def _order(name: str) -> tuple[int, str]:
     return (0 if name == "search_activities" else 1 if name in ACTIVITY_TOOLS else 2, name)
 
 
+async def token_only(key: str, **client_options: Any) -> int:
+    """Only ask for a token. smoke_test.sh runs this on Cloud Run, which Garmin may treat differently."""
+    client = GarminClient(key, **client_options)
+    try:
+        await client.check_key()
+    except GarminError as exc:
+        print(f"garmin token: FAILED ({exc.status or 'not reached'})")
+        return 1
+    finally:
+        await client.aclose()
+    print("garmin token: ok")
+    return 0
+
+
 def main() -> None:
     logging.disable(logging.CRITICAL)  # the lines printed here say enough
+    if sys.argv[1:] == ["--token-only"]:
+        sys.exit(asyncio.run(token_only(os.environ["GARMIN_API_KEY"].strip())))
     key = sys.stdin.read().strip()
     if not key:
         sys.exit("No Garmin key was given on standard input.")

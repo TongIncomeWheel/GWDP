@@ -33,6 +33,11 @@ if os.environ.get("STUB_FAIL") and os.environ["STUB_FAIL"] in f"{name} {text}":
     print("stub: told to fail", file=sys.stderr)
     finish(1)
 
+flaky = os.environ.get("STUB_FLAKY")  # fails once, as Google does just after a service is switched on
+if flaky and flaky in text and flaky not in state.setdefault("failed_once", []):
+    state["failed_once"].append(flaky)
+    finish(1)
+
 if name == "curl":
     url = args[-1]
     codes = {"/health": 200, "/mcp": int(os.environ.get("STUB_MCP", "401")), "/register": 400}

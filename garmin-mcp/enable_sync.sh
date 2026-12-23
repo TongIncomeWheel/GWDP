@@ -56,7 +56,7 @@ step "Switching on Google services"
 gcloud services enable sheets.googleapis.com cloudscheduler.googleapis.com iam.googleapis.com
 
 step "Scheduler account"
-account_exists "$SCHEDULER_EMAIL" ||
+retry ensure account_exists "$SCHEDULER_EMAIL" \
   gcloud iam service-accounts create "$SCHEDULER_ACCOUNT" --display-name="Garmin MCP sync scheduler"
 
 step "Service settings"

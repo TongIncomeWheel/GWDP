@@ -8,7 +8,7 @@ from fake_garmin import TEST_KEY, FakeGarmin
 from live import free_port, garmin_app, serve
 
 from garmin_mcp.config import RANGE_LIMITS
-from garmin_mcp.smoke import field_names, run
+from garmin_mcp.smoke import field_names, run, token_only
 
 
 async def smoke(garmin, key=TEST_KEY):
@@ -48,3 +48,19 @@ async def test_stops_at_once_when_garmin_cannot_be_reached(capsys):
     settings = make_settings(garmin_base_url=f"http://127.0.0.1:{free_port()}")
     assert await run(TEST_KEY, settings) == 1
     assert capsys.readouterr().out.splitlines() == ["Garmin could not be reached at all. Stopping."]
+
+
+async def test_token_only(capsys):
+    garmin = FakeGarmin()
+    options = {"transport": httpx.MockTransport(garmin), "min_interval": 0}
+    assert await token_only(TEST_KEY, **options) == 0
+    assert await token_only("wrong-key", **options) == 1
+    assert not garmin.data_requests
+    assert TEST_KEY not in capsys.readouterr().out
+
+
+async def test_a_refused_server_is_not_blamed_on_the_key(call, garmin):
+    garmin.token_reply = lambda _t: httpx.Response(500)
+    status = await call("get_connection_status")
+    assert status["data"]["garmin_key_valid"] is None
+    assert "The key may be fine" in status["data"]["message"]

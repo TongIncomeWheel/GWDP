@@ -100,3 +100,27 @@ It does offer things the Personal API does not. If you ever want those, that is 
 - Women's health is a separate tab with five fields and no notes, only when `SYNC_INCLUDE_WOMENS_HEALTH` is true.
 - Writing to your Sheet is the one exception to "read-only". Garmin itself is still only read.
 - `/sync` checks the token's signature, expiry, address, verified email and exact account.
+
+## Garmin and cloud servers (found late, matters most)
+- Many developers report that since 4 December 2026 Garmin's token service answers "500" to some cloud servers
+  (AWS Tokyo, Azure, Render and others). Two reports say Google's servers still work, one of them a Cloud Run job; none names Singapore. The forum
+  thread itself could not be opened from the build machine, so this comes from search results.
+- So `smoke_test.sh` asks for a token from a one-off Cloud Run job. A test from Cloud Shell alone would use a
+  different address and could pass while the real server fails.
+- The error message says the key may be fine. `REGION` can be set, with Singapore as the default.
+- No relay or other way around Garmin was built. If Garmin blocks cloud servers on purpose, that is its decision.
+
+## Gemini
+- Google's help page limits custom apps to people in the US. Nothing here tries to get around that.
+
+## Security review
+Read the code once as an attacker and sent hostile requests to the running app. Refused as intended: lookalike and
+`..` redirect addresses, wrong host or origin, a raw Google token, oversized and batched requests, and nine kinds of
+false scheduler token. `pip-audit`: no known vulnerabilities. `bandit`: four notes, all false alarms (binding to
+all addresses, which Cloud Run needs; the word "token" in a path; retry timing; empty test values).
+`detect-secrets`: only secret names and made-up test values.
+
+Known and accepted:
+- A stranger can fill the sign-in rate limit and delay a new sign-in for a while.
+- A stranger can register an unused app record. These are small, limited per minute, and expire.
+- Removing an email takes effect when the service restarts, which `deploy.sh` does.

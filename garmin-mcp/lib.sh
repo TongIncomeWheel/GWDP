@@ -6,12 +6,13 @@ set -euo pipefail
 set +x # never echo commands: some handle secrets
 
 SERVICE=garmin-mcp
-REGION=asia-southeast1
+REGION=${REGION:-asia-southeast1} # Singapore
 DATABASE=garmin-mcp
 REPOSITORY=garmin-mcp
 RUN_ACCOUNT=garmin-mcp-run
 SCHEDULER_ACCOUNT=garmin-mcp-scheduler
 SCHEDULER_JOB=garmin-mcp-sync
+CHECK_JOB=garmin-mcp-check
 SECRETS=(garmin-mcp-garmin-key garmin-mcp-google-client-id garmin-mcp-google-client-secret
   garmin-mcp-jwt-key garmin-mcp-storage-key garmin-mcp-allowed-emails)
 
@@ -41,6 +42,7 @@ retry() {
 
 # Finds the project and works out the address the service has, or will have.
 find_project() {
+  [[ $REGION =~ ^[a-z]+-[a-z]+[0-9]+$ ]] || die "REGION does not look like a Google region."
   command -v gcloud >/dev/null || die "gcloud was not found. Run this in Google Cloud Shell."
   PROJECT=${PROJECT:-$(gcloud config get-value project 2>/dev/null || true)}
   if [[ -z $PROJECT || $PROJECT == "(unset)" ]]; then
@@ -64,6 +66,13 @@ repository_exists() { gcloud artifacts repositories describe "$REPOSITORY" --loc
 secret_exists() { gcloud secrets describe "$1" --format='value(name)' >/dev/null 2>&1; }
 secret_has_value() {
   [[ -n $(gcloud secrets versions list "$1" --filter='state=ENABLED' --limit=1 --format='value(name)' 2>/dev/null || true) ]]
+}
+
+# "ensure" is for retry: if a first try worked but reported an error, the second try sees that and moves on.
+ensure() { # ensure EXISTS-CHECK ARGUMENT COMMAND...
+  local check=$1 argument=$2
+  shift 2
+  "$check" "$argument" || "$@"
 }
 
 # Reads the value from standard input, so it never appears in a command line or a file.

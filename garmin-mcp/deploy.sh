@@ -19,7 +19,7 @@ cat <<PLAN
 
 Garmin MCP server
   Project:  $PROJECT (number $PROJECT_NUMBER)
-  Region:   $REGION (Singapore)
+  Region:   $REGION
   Address:  $BASE_URL
 
 This will create, or update if it is already there:
@@ -48,11 +48,12 @@ gcloud services enable run.googleapis.com artifactregistry.googleapis.com secret
   firestore.googleapis.com iam.googleapis.com
 
 step "Service account"
-account_exists "$RUN_EMAIL" ||
+# Google can need a minute after switching a service on, so each of these is tried more than once.
+retry ensure account_exists "$RUN_EMAIL" \
   gcloud iam service-accounts create "$RUN_ACCOUNT" --display-name="Garmin MCP server"
 
 step "Docker storage"
-repository_exists ||
+retry ensure repository_exists "" \
   gcloud artifacts repositories create "$REPOSITORY" --location="$REGION" --repository-format=docker \
     --description="Garmin MCP server images"
 policy=$(mktemp)
@@ -65,7 +66,7 @@ gcloud artifacts repositories set-cleanup-policies "$REPOSITORY" --location="$RE
 rm -f "$policy"
 
 step "Firestore database"
-database_exists ||
+retry ensure database_exists "" \
   gcloud firestore databases create --database="$DATABASE" --location="$REGION" --type=firestore-native
 retry gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$RUN_EMAIL" \
   --role=roles/datastore.user --condition="$DB_CONDITION" --format=none
@@ -75,7 +76,7 @@ gcloud firestore fields ttls update expires_at --collection-group=oauth-state --
 
 step "Secrets"
 for name in "${SECRETS[@]}"; do
-  secret_exists "$name" ||
+  retry ensure secret_exists "$name" \
     gcloud secrets create "$name" --replication-policy=user-managed --locations="$REGION" --format=none
   retry gcloud secrets add-iam-policy-binding "$name" --member="serviceAccount:$RUN_EMAIL" \
     --role=roles/secretmanager.secretAccessor --format=none

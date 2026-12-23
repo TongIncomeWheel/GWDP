@@ -29,6 +29,11 @@ log = logging.getLogger("garmin_mcp.client")
 
 TOKEN_PATH = "/personalapitoken-service/personal-api/personal-api-key/token"  # noqa: S105 - a URL path
 BAD_KEY = "Garmin key is invalid or expired. Create a new one."
+# Since December 2026 many developers report that Garmin answers 5xx here to some cloud servers only.
+CLOUD_REFUSED = (
+    "Garmin did not give this server a sign-in token (status {status}). The key may be fine: Garmin has been "
+    "reported to do this to some cloud servers. See 'Garmin refuses the server' in README.md."
+)
 TOKEN_LIFETIME = 24 * 3600
 RENEW_MARGIN = 3600
 MAX_RETRIES = 3
@@ -292,9 +297,14 @@ class GarminClient:
             return self._token
 
     async def _exchange(self) -> _Token:
-        response = await self._send(
-            "POST", TOKEN_PATH, {"Authorization": f"ApiKey {self._api_key}", "Accept": "*/*"}
-        )
+        try:
+            response = await self._send(
+                "POST", TOKEN_PATH, {"Authorization": f"ApiKey {self._api_key}", "Accept": "*/*"}
+            )
+        except GarminError as exc:
+            if exc.status and exc.status >= 500:
+                raise GarminError(CLOUD_REFUSED.format(status=exc.status), status=exc.status) from None
+            raise
         if response.status_code in (401, 403):
             raise GarminKeyError(BAD_KEY, status=response.status_code)
         if response.status_code != 200:
